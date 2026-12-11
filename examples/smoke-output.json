@@ -1,0 +1,137 @@
+{
+  "mode": "synthetic; no hosted Relevance, MeetStream API, or meeting traffic",
+  "success_and_processing": [
+    {
+      "tool": "create_mia_agent",
+      "input": {
+        "agent_name": "Review assistant",
+        "system_prompt": "Listen quietly during this private test."
+      },
+      "result": {
+        "status": "created",
+        "agent_config_id": "test-config-01"
+      }
+    },
+    {
+      "tool": "join_test_meeting",
+      "input": {
+        "meeting_link": "https://meet.google.com/aaa-bbbb-ccc",
+        "agent_config_id": "test-config-01",
+        "test_run_id": "run01"
+      },
+      "result": {
+        "status": "requested",
+        "bot_id": "test-bot-01"
+      }
+    },
+    {
+      "tool": "get_participants",
+      "input": {
+        "bot_id": "test-bot-01"
+      },
+      "result": {
+        "status": "ready",
+        "bot_id": "test-bot-01",
+        "participants": [
+          {
+            "id": "test-device",
+            "name": "Ari",
+            "meeting_status": "in_meeting"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "send_chat_message",
+      "input": {
+        "bot_id": "test-bot-01",
+        "message": "Relevance integration check: please confirm the agenda."
+      },
+      "result": {
+        "status": "accepted",
+        "bot_id": "test-bot-01"
+      }
+    },
+    {
+      "tool": "get_meeting_summary",
+      "input": {
+        "bot_id": "test-bot-01"
+      },
+      "result": {
+        "status": "pending",
+        "code": "summary_pending",
+        "bot_id": "test-bot-01",
+        "message": "The transcript is processing. Run the summary again after transcription.processed."
+      }
+    },
+    {
+      "tool": "get_meeting_summary",
+      "input": {
+        "bot_id": "test-bot-01"
+      },
+      "result": {
+        "status": "ready",
+        "bot_id": "test-bot-01",
+        "method": "extractive",
+        "summary": "Ari: We agreed to ship Friday.\nDee: I will update the release checklist.",
+        "highlights": [
+          {
+            "speaker": "Ari",
+            "text": "We agreed to ship Friday."
+          },
+          {
+            "speaker": "Dee",
+            "text": "I will update the release checklist."
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_credentials": [
+    {
+      "tool": "create_mia_agent",
+      "result": {
+        "status": "error",
+        "code": "invalid_credentials",
+        "message": "MeetStream rejected the credential. Replace the project key meetstream_api_key.",
+        "http_status": 401
+      }
+    },
+    {
+      "tool": "get_participants",
+      "result": {
+        "status": "error",
+        "code": "invalid_credentials",
+        "message": "MeetStream rejected the credential. Replace the project key meetstream_api_key.",
+        "http_status": 401
+      }
+    },
+    {
+      "tool": "send_chat_message",
+      "result": {
+        "status": "error",
+        "code": "invalid_credentials",
+        "message": "MeetStream rejected the credential. Replace the project key meetstream_api_key.",
+        "http_status": 401
+      }
+    },
+    {
+      "tool": "get_meeting_summary",
+      "result": {
+        "status": "error",
+        "code": "invalid_credentials",
+        "message": "MeetStream rejected the credential. Replace the project key meetstream_api_key.",
+        "http_status": 401
+      }
+    }
+  ],
+  "terminal_processing_failure": {
+    "tool": "get_meeting_summary",
+    "result": {
+      "status": "error",
+      "code": "processing_failed",
+      "message": "The transcription failed. Inspect the provider settings before starting a new run.",
+      "http_status": 422
+    }
+  }
+}
